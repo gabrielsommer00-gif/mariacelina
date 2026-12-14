@@ -1,0 +1,147 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #100D0A;
+  --color-espresso: #1C1712;
+  --color-gold: #B08A45;
+  --color-champagne-gold: #D6B879;
+  --color-bronze: #80613B;
+  --color-champagne: #E8DCC5;
+  --color-ivory: #F7F1E7;
+  --color-cream: #EDE3D1;
+  --color-cocoa: #493729;
+
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F7F1E7;
+    color: #1C1712;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background-color: #F7F1E7;
+    color: #1C1712;
+    margin: 0;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-serif);
+    text-wrap: balance;
+  }
+}
+
+/* Boutique Vintage Satin & Metallic Sheen Utilities */
+.bg-satin-dark {
+  background-color: #100D0A;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 25% 20%, rgba(176, 138, 69, 0.14), transparent 60%),
+    radial-gradient(ellipse 65% 65% at 85% 80%, rgba(128, 97, 59, 0.12), transparent 60%),
+    linear-gradient(135deg, #100D0A 0%, #1C1712 48%, #100D0A 100%);
+}
+
+.btn-gold-primary {
+  position: relative;
+  overflow: hidden;
+  background-image: linear-gradient(135deg, #D6B879 0%, #B08A45 55%, #80613B 100%);
+  color: #100D0A;
+  border: 1px solid rgba(214, 184, 121, 0.65);
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), filter 180ms ease, box-shadow 180ms ease;
+}
+
+.btn-gold-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(247, 241, 231, 0.32) 48%,
+    transparent 70%
+  );
+  transform: translateX(-110%);
+  transition: transform 520ms cubic-bezier(0.16, 1, 0.3, 1);
+  pointer-events: none;
+}
+
+.btn-gold-primary:hover:not(:disabled)::after {
+  transform: translateX(110%);
+}
+
+.btn-gold-primary:hover:not(:disabled) {
+  filter: brightness(1.05);
+  box-shadow: 0 6px 18px rgba(176, 138, 69, 0.25);
+}
+
+.btn-gold-primary:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-gold-secondary-dark {
+  background-color: rgba(16, 13, 10, 0.55);
+  color: #D6B879;
+  border: 1px solid rgba(176, 138, 69, 0.65);
+  transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
+}
+
+.btn-gold-secondary-dark:hover:not(:disabled) {
+  background-color: rgba(176, 138, 69, 0.14);
+  border-color: #D6B879;
+}
+
+.btn-gold-secondary-dark:active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+.btn-gold-secondary-light {
+  background-color: transparent;
+  color: #493729;
+  border: 1px solid rgba(128, 97, 59, 0.55);
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease;
+}
+
+.btn-gold-secondary-light:hover:not(:disabled) {
+  background-color: rgba(214, 184, 121, 0.18);
+  border-color: #80613B;
+  color: #1C1712;
+}
+
+@keyframes gold-sweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  100% {
+    transform: translateX(150%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+.animate-gold-sweep {
+  animation: gold-sweep 2.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s 1 forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-gold-sweep,
+  .btn-gold-primary::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

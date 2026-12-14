@@ -1,0 +1,6 @@
+{
+  "name": "Brechó Maria Celina",
+  "description": "Garimpo, moda acessível e achadinhos em Santa Paula, São Caetano do Sul — SP. Catálogo digital, sacola de interesse e painel administrativo.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

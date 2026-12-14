@@ -1,0 +1,201 @@
+{
+  "adminPasswordHash": null,
+  "settings": {
+    "storeName": "Brechó Maria Celina",
+    "tagline": "GARIMPO • MODA • ACHADINHOS",
+    "address": "Avenida Presidente Kennedy, 3196",
+    "neighborhood": "Santa Paula",
+    "cityState": "São Caetano do Sul — SP",
+    "phoneDisplay": "",
+    "whatsappNumber": "",
+    "instagramUrl": "https://www.instagram.com/brecho_kennedy_3196/",
+    "instagramHandle": "@brecho_kennedy_3196",
+    "hours": "Horário configurável no painel administrativo",
+    "aboutText": "Cada peça tem uma história. Cada garimpo pode revelar uma nova descoberta. No Brechó Maria Celina, a ideia é encontrar boas oportunidades, renovar o visual e descobrir peças especiais sem gastar muito.",
+    "logoUrl": ""
+  },
+  "categories": [
+    {
+      "id": "cat-blusas",
+      "name": "Blusas",
+      "slug": "blusas",
+      "active": true,
+      "order": 1
+    },
+    {
+      "id": "cat-camisetas",
+      "name": "Camisetas",
+      "slug": "camisetas",
+      "active": true,
+      "order": 2
+    },
+    {
+      "id": "cat-calcas",
+      "name": "Calças",
+      "slug": "calcas",
+      "active": true,
+      "order": 3
+    },
+    {
+      "id": "cat-saias",
+      "name": "Saias",
+      "slug": "saias",
+      "active": true,
+      "order": 4
+    },
+    {
+      "id": "cat-vestidos",
+      "name": "Vestidos",
+      "slug": "vestidos",
+      "active": true,
+      "order": 5
+    },
+    {
+      "id": "cat-jaquetas",
+      "name": "Jaquetas",
+      "slug": "jaquetas",
+      "active": true,
+      "order": 6
+    },
+    {
+      "id": "cat-casacos",
+      "name": "Casacos",
+      "slug": "casacos",
+      "active": true,
+      "order": 7
+    },
+    {
+      "id": "cat-shorts",
+      "name": "Shorts",
+      "slug": "shorts",
+      "active": true,
+      "order": 8
+    },
+    {
+      "id": "cat-masc",
+      "name": "Moda masculina",
+      "slug": "moda-masculina",
+      "active": true,
+      "order": 9
+    },
+    {
+      "id": "cat-fem",
+      "name": "Moda feminina",
+      "slug": "moda-feminina",
+      "active": true,
+      "order": 10
+    },
+    {
+      "id": "cat-acess",
+      "name": "Acessórios",
+      "slug": "acessorios",
+      "active": true,
+      "order": 11
+    },
+    {
+      "id": "cat-outros",
+      "name": "Outros",
+      "slug": "outros",
+      "active": true,
+      "order": 12
+    }
+  ],
+  "products": [
+    {
+      "id": "EXEMPLO-001",
+      "name": "Blazer Linho Oliva Alfaiataria (Exemplo)",
+      "description": "Peça demonstrativa para ilustrar o catálogo do Brechó Maria Celina. Blazer em linho com corte clássico, botões tartaruga e forro leve.",
+      "categoryId": "cat-jaquetas",
+      "categoryName": "Jaquetas",
+      "price": 89.9,
+      "promoPrice": 69.9,
+      "size": "M",
+      "color": "Verde Oliva",
+      "condition": "Seminovo impecável",
+      "images": [
+        "/src/assets/images/peca_jaqueta_linho_1797002649658.jpg"
+      ],
+      "createdAt": "2026-12-01T10:00:00.000Z",
+      "status": "Disponível",
+      "isFeaturedOffer": true,
+      "isDemo": true
+    },
+    {
+      "id": "EXEMPLO-002",
+      "name": "Vestido Midi Algodão Terracota (Exemplo)",
+      "description": "Peça demonstrativa para ilustrar o catálogo. Vestido midi em algodão leve com abotoamento frontal e cintura marcada.",
+      "categoryId": "cat-vestidos",
+      "categoryName": "Vestidos",
+      "price": 74,
+      "promoPrice": null,
+      "size": "G",
+      "color": "Terracota",
+      "condition": "Ótimo estado",
+      "images": [
+        "/src/assets/images/peca_vestido_midi_1797002649690.jpg"
+      ],
+      "createdAt": "2026-12-02T11:00:00.000Z",
+      "status": "Disponível",
+      "isFeaturedOffer": false,
+      "isDemo": true
+    },
+    {
+      "id": "EXEMPLO-003",
+      "name": "Camisa Listrada Algodão Botões Madeira (Exemplo)",
+      "description": "Peça demonstrativa para ilustrar o catálogo. Camisa listrada em algodão macio com bolso frontal e modelagem confortável.",
+      "categoryId": "cat-blusas",
+      "categoryName": "Blusas",
+      "price": 54,
+      "promoPrice": 39.9,
+      "size": "P",
+      "color": "Creme e Sálvia",
+      "condition": "Seminovo impecável",
+      "images": [
+        "/src/assets/images/peca_camisa_vintage_1797002648960.jpg"
+      ],
+      "createdAt": "2026-12-03T14:00:00.000Z",
+      "status": "Disponível",
+      "isFeaturedOffer": true,
+      "isDemo": true
+    },
+    {
+      "id": "EXEMPLO-004",
+      "name": "Saia Jeans Midi Cintura Alta (Exemplo)",
+      "description": "Peça demonstrativa para ilustrar o catálogo. Saia em jeans encorpado de lavagem média com bolsos frontais clássicos.",
+      "categoryId": "cat-saias",
+      "categoryName": "Saias",
+      "price": 58,
+      "promoPrice": null,
+      "size": "40",
+      "color": "Azul Índigo",
+      "condition": "Vintage selecionado",
+      "images": [
+        "/src/assets/images/peca_saia_jeans_1797002649166.jpg"
+      ],
+      "createdAt": "2026-12-04T09:30:00.000Z",
+      "status": "Disponível",
+      "isFeaturedOffer": false,
+      "isDemo": true
+    },
+    {
+      "id": "EXEMPLO-005",
+      "name": "Bolsa Tiracolo Couro Caramelo (Exemplo)",
+      "description": "Peça demonstrativa para ilustrar o catálogo. Bolsa estruturada com fecho metálico envelhecido e alça regulável.",
+      "categoryId": "cat-acess",
+      "categoryName": "Acessórios",
+      "price": 79,
+      "promoPrice": 64.9,
+      "size": "Único",
+      "color": "Caramelo",
+      "condition": "Ótimo estado",
+      "images": [
+        "/src/assets/images/peca_bolsa_couro_1797002651229.jpg"
+      ],
+      "createdAt": "2026-12-05T16:15:00.000Z",
+      "status": "Disponível",
+      "isFeaturedOffer": true,
+      "isDemo": true
+    }
+  ],
+  "requests": []
+}
