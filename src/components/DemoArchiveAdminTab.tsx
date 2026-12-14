@@ -17,6 +17,7 @@ import type {
   Department,
 } from '../types';
 import { DEPARTMENT_LABELS, groupCategoriesByDepartment } from '../utils/departments';
+import { compressImageFileToDataUrl } from '../utils/format';
 import { SafeImage } from './SafeImage';
 
 interface DemoArchiveAdminTabProps {
@@ -93,16 +94,11 @@ export const DemoArchiveAdminTab: React.FC<DemoArchiveAdminTabProps> = ({
   );
 
   async function uploadImageFile(file: File): Promise<string | null> {
-    if (file.size > 3 * 1024 * 1024) {
-      onNotify('err', 'Arquivo excede o limite de 3 MB.');
+    if (file.size > 6 * 1024 * 1024) {
+      onNotify('err', 'Arquivo excede o limite de 6 MB.');
       return null;
     }
-    const dataUrl = await new Promise<string>((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = () => resolve(String(reader.result));
-      reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
-      reader.readAsDataURL(file);
-    });
+    const dataUrl = await compressImageFileToDataUrl(file);
     const res = await fetch('/api/admin/upload', {
       method: 'POST',
       headers: {

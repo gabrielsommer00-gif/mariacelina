@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { sanitizeImageSrc } from '../utils/format';
 
-export const OFFICIAL_LOGO_URL =
-  '/assets/aistudio/ae660136885f99268797a043be2b01a1bddeb3dd518e70712f76effbbd82d513_45a0ad61.png';
+export const OFFICIAL_LOGO_URL = '/images/logo-maria-celina.png';
 
 interface LogoMarkProps {
   className?: string;
@@ -15,13 +14,23 @@ export const LogoMark: React.FC<LogoMarkProps> = ({
   logoUrl,
 }) => {
   const customLogo = sanitizeImageSrc(logoUrl);
-  const src = customLogo || OFFICIAL_LOGO_URL;
+  const initialSrc = customLogo || OFFICIAL_LOGO_URL;
+  const [src, setSrc] = useState(initialSrc);
+
+  useEffect(() => {
+    setSrc(customLogo || OFFICIAL_LOGO_URL);
+  }, [customLogo]);
 
   return (
     <img
       src={src}
       alt="Maria Celina — Moda Feminina"
       referrerPolicy="no-referrer"
+      onError={() => {
+        if (src !== OFFICIAL_LOGO_URL) {
+          setSrc(OFFICIAL_LOGO_URL);
+        }
+      }}
       className={`${className} object-contain select-none`}
     />
   );

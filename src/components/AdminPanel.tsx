@@ -35,7 +35,7 @@ import {
   THRIFT_CONDITIONS,
   groupCategoriesByDepartment,
 } from '../utils/departments';
-import { formatBRL, formatDateBR } from '../utils/format';
+import { compressImageFileToDataUrl, formatBRL, formatDateBR } from '../utils/format';
 import { CentralSolicitacoesTab } from './CentralSolicitacoesTab';
 import { DemoArchiveAdminTab } from './DemoArchiveAdminTab';
 import { SafeImage } from './SafeImage';
@@ -265,18 +265,13 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore, onDataCha
   async function handleFileUpload(e: React.ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0];
     if (!file || !token) return;
-    if (file.size > 3 * 1024 * 1024) {
-      showNotice('err', 'Arquivo excede o limite de 3 MB.');
+    if (file.size > 6 * 1024 * 1024) {
+      showNotice('err', 'Arquivo excede o limite de 6 MB.');
       return;
     }
     setUploadingImage(true);
     try {
-      const dataUrl = await new Promise<string>((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onload = () => resolve(String(reader.result));
-        reader.onerror = () => reject(new Error('Falha ao ler arquivo'));
-        reader.readAsDataURL(file);
-      });
+      const dataUrl = await compressImageFileToDataUrl(file);
       const res = await fetch('/api/admin/upload', {
         method: 'POST',
         headers: {

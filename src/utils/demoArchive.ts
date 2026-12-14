@@ -7,7 +7,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-01',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_141937039_c39d7e7d.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_141937039_c39d7e7d.jpg',
     department: 'feminino',
     categoryId: 'fem-vestidos',
     categoryName: 'Vestidos',
@@ -22,7 +22,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-02',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_141946891_d3cab3a5.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_141946891_d3cab3a5.jpg',
     department: 'feminino',
     categoryId: 'fem-vestidos',
     categoryName: 'Vestidos',
@@ -37,7 +37,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-03',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142146510_74274666.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142146510_74274666.jpg',
     department: 'feminino',
     categoryId: 'fem-blusas',
     categoryName: 'Blusas',
@@ -52,7 +52,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-04',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142252759_2c0fe785.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142252759_2c0fe785.jpg',
     department: 'feminino',
     categoryId: 'fem-sapatos',
     categoryName: 'Sapatos',
@@ -67,7 +67,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-05',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142333131_0f42abdd.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142333131_0f42abdd.jpg',
     department: 'feminino',
     categoryId: 'fem-colares',
     categoryName: 'Colares',
@@ -82,7 +82,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-06',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142327853_7b0c78a9.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142327853_7b0c78a9.jpg',
     department: 'feminino',
     categoryId: 'fem-lencos',
     categoryName: 'Lenços',
@@ -97,7 +97,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-07',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142029585_HDR_6cb17824.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142029585_HDR_6cb17824.jpg',
     department: 'feminino',
     categoryId: 'fem-bolsas',
     categoryName: 'Bolsas',
@@ -112,7 +112,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-08',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142132473_9f197dd1.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142132473_9f197dd1.jpg',
     department: 'feminino',
     categoryId: 'fem-aneis',
     categoryName: 'Anéis',
@@ -127,7 +127,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-09',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142213669_17655d09.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142213669_17655d09.jpg',
     department: 'masculino',
     categoryId: 'masc-camisas',
     categoryName: 'Camisas',
@@ -142,7 +142,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-10',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142126182_0d8a3202.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142126182_0d8a3202.jpg',
     department: 'masculino',
     categoryId: 'masc-polos',
     categoryName: 'Polos',
@@ -159,7 +159,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-11',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142113049_5399a6f1.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142113049_5399a6f1.jpg',
     department: 'masculino',
     categoryId: 'masc-tenis',
     categoryName: 'Tênis',
@@ -176,7 +176,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-12',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142005843_HDR_7ece98a6.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142005843_HDR_7ece98a6.jpg',
     department: 'feminino',
     categoryId: 'fem-calcas',
     categoryName: 'Calças',
@@ -193,7 +193,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-13',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142012336_d84b4741.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142012336_d84b4741.jpg',
     department: 'feminino',
     categoryId: 'fem-blusas',
     categoryName: 'Blusas',
@@ -210,7 +210,7 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
   {
     id: 'DEMO-IMG-14',
     contentType: DEMO_CONTENT_CLASSIFICATION,
-    imageUrl: '/assets/aistudio/IMG_20261214_142152289_4b46f503.jpg',
+    imageUrl: '/images/acervo/IMG_20261214_142152289_4b46f503.jpg',
     department: 'feminino',
     categoryId: 'fem-sandalias',
     categoryName: 'Sandálias',

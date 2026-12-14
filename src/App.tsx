@@ -23,6 +23,8 @@ import type {
   Product,
   StoreSettings,
 } from './types';
+import { INITIAL_DEMO_SHOWCASE_IMAGES } from './utils/demoArchive';
+import { DEFAULT_ALL_CATEGORIES } from './utils/departments';
 
 const BAG_STORAGE_KEY = 'bmc_sacola_entries_v2';
 const LEGACY_BAG_STORAGE_KEY = 'bmc_sacola_ids_v1';
@@ -108,8 +110,8 @@ export default function App() {
     parseRouteFromPath(window.location.pathname, window.location.search)
   );
   const [products, setProducts] = useState<Product[]>([]);
-  const [categories, setCategories] = useState<Category[]>([]);
-  const [demoImages, setDemoImages] = useState<DemoShowcaseImage[]>([]);
+  const [categories, setCategories] = useState<Category[]>(DEFAULT_ALL_CATEGORIES);
+  const [demoImages, setDemoImages] = useState<DemoShowcaseImage[]>(INITIAL_DEMO_SHOWCASE_IMAGES);
   const [settings, setSettings] = useState<StoreSettings>(FALLBACK_SETTINGS);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
@@ -174,10 +176,16 @@ export default function App() {
         demoImages?: DemoShowcaseImage[];
         settings: StoreSettings;
       };
-      setProducts(data.products);
-      setCategories(data.categories);
-      setDemoImages(Array.isArray(data.demoImages) ? data.demoImages : []);
-      setSettings(data.settings);
+      setProducts(Array.isArray(data.products) ? data.products : []);
+      if (Array.isArray(data.categories) && data.categories.length > 0) {
+        setCategories(data.categories);
+      }
+      if (Array.isArray(data.demoImages)) {
+        setDemoImages(data.demoImages);
+      }
+      if (data.settings) {
+        setSettings(data.settings);
+      }
     } catch {
       setLoadError('Não foi possível carregar o catálogo no momento. Tente atualizar a página.');
     } finally {

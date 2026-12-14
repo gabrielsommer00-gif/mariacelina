@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { sanitizeImageSrc } from '../utils/format';
 
 interface SafeImageProps {
@@ -18,6 +18,10 @@ export const SafeImage: React.FC<SafeImageProps> = ({
 }) => {
   const [failed, setFailed] = useState(false);
   const safeSrc = sanitizeImageSrc(src);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [safeSrc]);
 
   if (!safeSrc || failed) {
     return (
@@ -53,6 +57,7 @@ export const SafeImage: React.FC<SafeImageProps> = ({
       alt={alt}
       referrerPolicy="no-referrer"
       loading={eager ? 'eager' : 'lazy'}
+      decoding="async"
       onError={() => setFailed(true)}
       className={className}
     />
