@@ -20,6 +20,7 @@ import type {
   RequestStatus,
   StoreSettings,
 } from '../src/types.ts';
+import { INITIAL_CATALOG_PRODUCTS } from '../src/utils/catalogSeed.ts';
 import {
   DEMO_CONTENT_CLASSIFICATION,
   INITIAL_DEMO_SHOWCASE_IMAGES,
@@ -36,7 +37,7 @@ dotenv.config();
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const CURRENT_SCHEMA_VERSION = 4;
+const CURRENT_SCHEMA_VERSION = 5;
 
 const SESSION_SECRET =
   process.env.SESSION_SECRET && process.env.SESSION_SECRET.length >= 16
@@ -72,7 +73,7 @@ const DEFAULT_SETTINGS: StoreSettings = {
   logoUrl: '',
 };
 
-const DEMO_PRODUCTS: Product[] = [];
+const DEMO_PRODUCTS: Product[] = INITIAL_CATALOG_PRODUCTS;
 
 const LEGACY_GENERIC_CATEGORY_IDS = new Set([
   'cat-blusas',
@@ -351,10 +352,26 @@ function migrateStoreData(parsed: Partial<PersistedStore>): { data: PersistedSto
             active: typeof img.active === 'boolean' ? img.active : true,
           };
         })
-      : INITIAL_DEMO_SHOWCASE_IMAGES;
+      : INITIAL_DEMO_SHOWCASE_IMAGES.map((d) => ({ ...d }));
 
   if (rawDemoImages === null) {
     changed = true;
+  } else {
+    for (const defaultDemo of INITIAL_DEMO_SHOWCASE_IMAGES) {
+      if (!seededDemoImages.some((existing) => existing.id === defaultDemo.id)) {
+        seededDemoImages.push({ ...defaultDemo });
+        changed = true;
+      }
+    }
+  }
+
+  if (previousVersion < 5) {
+    for (const seedProduct of INITIAL_CATALOG_PRODUCTS) {
+      if (!migratedProducts.some((existing) => existing.id === seedProduct.id)) {
+        migratedProducts.push({ ...seedProduct });
+        changed = true;
+      }
+    }
   }
 
   const migratedRequests: OrderRequest[] = rawRequests.map((req) => ({
@@ -1049,7 +1066,11 @@ export function createApiApp(): Express {
     const subcategory =
       typeof body.subcategory === 'string' ? body.subcategory.trim().slice(0, 60) : '';
     const brand = typeof body.brand === 'string' ? body.brand.trim().slice(0, 60) : '';
-    const price = Number(body.price);
+    const priceRaw =
+      body.price !== undefined && body.price !== null && String(body.price).trim() !== ''
+        ? Number(body.price)
+        : 0;
+    const price = priceRaw;
     const promoPriceRaw =
       body.promoPrice !== undefined && body.promoPrice !== null && String(body.promoPrice) !== ''
         ? Number(body.promoPrice)
@@ -1058,7 +1079,7 @@ export function createApiApp(): Express {
     const color = typeof body.color === 'string' ? body.color.trim().slice(0, 40) : '';
     const condition = VALID_CONDITIONS.includes(body.condition as ProductCondition)
       ? (body.condition as ProductCondition)
-      : 'Seminovo';
+      : 'Não especificado';
     const stockQtyRaw =
       body.stockQuantity !== undefined && body.stockQuantity !== null && String(body.stockQuantity) !== ''
         ? Number(body.stockQuantity)
@@ -1085,13 +1106,13 @@ export function createApiApp(): Express {
       res.status(400).json({ error: 'A categoria selecionada não pertence ao departamento escolhido.' });
       return;
     }
-    if (!Number.isFinite(price) || price <= 0 || price > 100000) {
-      res.status(400).json({ error: 'Informe um preço válido maior que zero.' });
+    if (!Number.isFinite(price) || price < 0 || price > 100000) {
+      res.status(400).json({ error: 'Informe um preço válido maior ou igual a zero.' });
       return;
     }
     if (
       promoPriceRaw !== null &&
-      (!Number.isFinite(promoPriceRaw) || promoPriceRaw <= 0 || promoPriceRaw >= price)
+      (!Number.isFinite(promoPriceRaw) || promoPriceRaw <= 0 || price <= 0 || promoPriceRaw >= price)
     ) {
       res
         .status(400)
@@ -1181,19 +1202,22 @@ export function createApiApp(): Express {
       }
     }
     if (body.price !== undefined) {
-      const price = Number(body.price);
-      if (!Number.isFinite(price) || price <= 0 || price > 100000) {
+      const price = String(body.price).trim() === '' ? 0 : Number(body.price);
+      if (!Number.isFinite(price) || price < 0 || price > 100000) {
         res.status(400).json({ error: 'Preço inválido.' });
         return;
       }
       product.price = price;
+      if (price <= 0) {
+        product.promoPrice = null;
+      }
     }
     if (body.promoPrice !== undefined) {
       if (body.promoPrice === null || String(body.promoPrice) === '') {
         product.promoPrice = null;
       } else {
         const promo = Number(body.promoPrice);
-        if (!Number.isFinite(promo) || promo <= 0 || promo >= product.price) {
+        if (!Number.isFinite(promo) || promo <= 0 || product.price <= 0 || promo >= product.price) {
           res.status(400).json({ error: 'Preço promocional deve ser menor que o preço original.' });
           return;
         }

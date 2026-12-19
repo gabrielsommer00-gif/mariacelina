@@ -248,7 +248,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore, onDataCha
     setProdCatId(product.categoryId);
     setProdSubcategory(product.subcategory ?? '');
     setProdBrand(product.brand ?? '');
-    setProdPrice(String(product.price));
+    setProdPrice(product.price > 0 ? String(product.price) : '');
     setProdPromoPrice(product.promoPrice ? String(product.promoPrice) : '');
     setProdSize(product.size);
     setProdColor(product.color);
@@ -306,7 +306,7 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore, onDataCha
         categoryId: prodCatId,
         subcategory: prodSubcategory.trim(),
         brand: prodBrand.trim(),
-        price: Number(prodPrice),
+        price: prodPrice.trim() ? Number(prodPrice) : 0,
         promoPrice: prodPromoPrice.trim() ? Number(prodPromoPrice) : null,
         size: prodSize.trim(),
         color: prodColor.trim(),
@@ -1049,18 +1049,24 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore, onDataCha
                         {prod.size ? ` · Tam. ${prod.size}` : ''}
                       </td>
                       <td className="py-3 px-3 tabular-nums">
-                        {prod.promoPrice ? (
-                          <div>
-                            <span className="font-semibold text-[#80613B] block">
-                              {formatBRL(prod.promoPrice)}
-                            </span>
-                            <span className="text-xs line-through text-[#493729]/45">
+                        {prod.price > 0 ? (
+                          prod.promoPrice ? (
+                            <div>
+                              <span className="font-semibold text-[#80613B] block">
+                                {formatBRL(prod.promoPrice)}
+                              </span>
+                              <span className="text-xs line-through text-[#493729]/45">
+                                {formatBRL(prod.price)}
+                              </span>
+                            </div>
+                          ) : (
+                            <span className="font-semibold text-[#1C1712]">
                               {formatBRL(prod.price)}
                             </span>
-                          </div>
+                          )
                         ) : (
-                          <span className="font-semibold text-[#1C1712]">
-                            {formatBRL(prod.price)}
+                          <span className="text-xs font-semibold text-[#80613B]">
+                            Sob consulta
                           </span>
                         )}
                       </td>
@@ -1600,14 +1606,16 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({ onBackToStore, onDataCha
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium mb-1">Preço (R$) *</label>
+                  <label className="block text-xs font-medium mb-1">
+                    Preço (R$ — deixe vazio para Sob consulta)
+                  </label>
                   <input
                     type="number"
                     step="0.01"
-                    min="0.01"
-                    required
+                    min="0"
                     value={prodPrice}
                     onChange={(e) => setProdPrice(e.target.value)}
+                    placeholder="0 = Valor sob consulta"
                     className="w-full min-h-[40px] px-3 py-2 rounded-sm bg-[#FCF9F4] border border-[#80613B]/35 text-sm tabular-nums"
                   />
                 </div>

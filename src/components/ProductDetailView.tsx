@@ -1,5 +1,5 @@
 import { ArrowLeft, Check, MessageCircle, ShoppingBag } from 'lucide-react';
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Department, Product, StoreSettings } from '../types';
 import { DEPARTMENT_LABELS } from '../utils/departments';
 import {
@@ -7,6 +7,7 @@ import {
   formatBRL,
   formatDateBR,
   getEffectivePrice,
+  hasDefinedPrice,
   hasPromoPrice,
 } from '../utils/format';
 import { OrnamentalDivider } from './OrnamentalDivider';
@@ -30,13 +31,22 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
   onRequestSingleInquiry,
 }) => {
   const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  useEffect(() => {
+    setActiveImageIdx(0);
+  }, [product.id]);
+
   const isAvailable = product.status === 'Disponível';
   const effectivePrice = getEffectivePrice(product);
+  const hasPrice = hasDefinedPrice(product);
   const isPromo = hasPromoPrice(product);
+  const showCondition = product.condition && product.condition !== 'Não especificado';
+  const trimmedDescription = product.description?.trim() ?? '';
   const deptLabel = DEPARTMENT_LABELS[product.department] ?? DEPARTMENT_LABELS.feminino;
 
   const sizePart = product.size ? `Tam. ${product.size} — ` : '';
-  const whatsappText = `Olá, ${settings.storeName}! Tenho interesse na peça [${product.id}] ${product.name} (${sizePart}${formatBRL(effectivePrice)}). Ela ainda está disponível?`;
+  const priceLabel = hasPrice ? formatBRL(effectivePrice) : 'Valor sob consulta';
+  const whatsappText = `Olá, ${settings.storeName}! Tenho interesse na peça [${product.id}] ${product.name} (${sizePart}${priceLabel}). Ela ainda está disponível?`;
   const directWhatsappUrl = buildWhatsAppUrl(settings.whatsappNumber, whatsappText);
 
   return (
@@ -59,9 +69,9 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
         )}
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-          {/* Gallery — Pure natural photography */}
-          <div className="lg:col-span-7 space-y-3">
-            <div className="aspect-[4/3] w-full rounded-xl overflow-hidden bg-[#EDE3D1] border border-[#80613B]/35 shadow-sm">
+          {/* Gallery — 3:4 portrait framing preserving full piece */}
+          <div className="lg:col-span-6 space-y-3">
+            <div className="aspect-[3/4] w-full max-w-lg mx-auto lg:max-w-none rounded-xl overflow-hidden bg-[#EDE3D1] border border-[#80613B]/35 shadow-sm">
               <SafeImage
                 src={product.images[activeImageIdx] ?? product.images[0]}
                 alt={product.name}
@@ -72,13 +82,14 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </div>
 
             {product.images.length > 1 && (
-              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5">
+              <div className="grid grid-cols-4 sm:grid-cols-5 gap-2.5 max-w-lg mx-auto lg:max-w-none">
                 {product.images.map((img, idx) => (
                   <button
                     key={`${img}-${idx}`}
                     type="button"
                     onClick={() => setActiveImageIdx(idx)}
-                    className={`aspect-[4/3] rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
+                    aria-label={`Ver foto ${idx + 1} de ${product.name}`}
+                    className={`aspect-[3/4] rounded-md overflow-hidden border-2 transition-all cursor-pointer ${
                       activeImageIdx === idx
                         ? 'border-[#B08A45] shadow-sm'
                         : 'border-transparent opacity-75 hover:opacity-100'
@@ -96,7 +107,7 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
           </div>
 
           {/* Contiguous Purchase Module */}
-          <div className="lg:col-span-5 bg-[#FCF9F4] rounded-xl border border-[#80613B]/35 p-6 sm:p-8 lg:sticky lg:top-24 shadow-sm">
+          <div className="lg:col-span-6 bg-[#FCF9F4] rounded-xl border border-[#80613B]/35 p-6 sm:p-8 lg:sticky lg:top-24 shadow-sm">
             <div className="flex items-center justify-between gap-2 text-xs text-[#493729]/75 mb-2">
               <div className="flex items-center gap-1.5 uppercase tracking-[0.14em] font-semibold text-[#80613B]">
                 <button
@@ -125,12 +136,20 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
             </h1>
 
             <div className="flex items-baseline gap-3 mb-4">
-              <span className="text-3xl font-bold text-[#1C1712] tabular-nums">
-                {formatBRL(effectivePrice)}
-              </span>
-              {isPromo && (
-                <span className="text-base text-[#493729]/55 line-through tabular-nums">
-                  {formatBRL(product.price)}
+              {hasPrice ? (
+                <>
+                  <span className="text-3xl font-bold text-[#1C1712] tabular-nums">
+                    {formatBRL(effectivePrice)}
+                  </span>
+                  {isPromo && (
+                    <span className="text-base text-[#493729]/55 line-through tabular-nums">
+                      {formatBRL(product.price)}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="text-xl font-semibold text-[#80613B]">
+                  Valor sob consulta
                 </span>
               )}
             </div>
@@ -174,10 +193,12 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
                   <dd className="font-medium text-[#1C1712] mt-0.5">{product.brand}</dd>
                 </div>
               )}
-              <div>
-                <dt className="text-xs text-[#493729]/70">Conservação</dt>
-                <dd className="font-medium text-[#1C1712] mt-0.5">{product.condition}</dd>
-              </div>
+              {showCondition && (
+                <div>
+                  <dt className="text-xs text-[#493729]/70">Conservação</dt>
+                  <dd className="font-medium text-[#1C1712] mt-0.5">{product.condition}</dd>
+                </div>
+              )}
               <div className="col-span-2">
                 <dt className="text-xs text-[#493729]/70">Cadastro na vitrine</dt>
                 <dd className="font-medium text-[#1C1712] mt-0.5 tabular-nums">
@@ -186,9 +207,11 @@ export const ProductDetailView: React.FC<ProductDetailViewProps> = ({
               </div>
             </dl>
 
-            <p className="text-sm text-[#1C1712]/85 leading-relaxed mb-6">
-              {product.description || 'Peça única selecionada para a vitrine da boutique.'}
-            </p>
+            {trimmedDescription && (
+              <p className="text-sm text-[#1C1712]/85 leading-relaxed mb-6">
+                {trimmedDescription}
+              </p>
+            )}
 
             {/* Primary Actions */}
             <div className="space-y-3">

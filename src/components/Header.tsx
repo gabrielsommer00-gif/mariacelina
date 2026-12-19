@@ -249,6 +249,17 @@ export const Header: React.FC<HeaderProps> = ({
             type="button"
             onClick={() => {
               setOpenDropdown(null);
+              onNavigateSection('galeria');
+            }}
+            className={navLinkClass(activeSection === 'galeria')}
+          >
+            Galeria
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setOpenDropdown(null);
               onNavigateCatalog(true);
             }}
             className={navLinkClass(activeSection === 'ofertas')}
@@ -417,6 +428,17 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
             );
           })}
+
+          <button
+            type="button"
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onNavigateSection('galeria');
+            }}
+            className="w-full text-left px-3 py-2.5 text-sm font-medium tracking-wider uppercase text-[#E8DCC5] hover:text-[#D6B879] border-b border-[#B08A45]/15 cursor-pointer"
+          >
+            Galeria Visual
+          </button>
 
           <button
             type="button"

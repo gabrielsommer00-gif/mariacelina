@@ -2,7 +2,12 @@ import { Check, Eye, ShoppingBag } from 'lucide-react';
 import React from 'react';
 import type { Product } from '../types';
 import { DEPARTMENT_LABELS } from '../utils/departments';
-import { formatBRL, getEffectivePrice, hasPromoPrice } from '../utils/format';
+import {
+  formatBRL,
+  getEffectivePrice,
+  hasDefinedPrice,
+  hasPromoPrice,
+} from '../utils/format';
 import { SafeImage } from './SafeImage';
 
 interface ProductCardProps {
@@ -22,7 +27,9 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 }) => {
   const isAvailable = product.status === 'Disponível';
   const effectivePrice = getEffectivePrice(product);
+  const hasPrice = hasDefinedPrice(product);
   const isPromo = hasPromoPrice(product);
+  const showCondition = product.condition && product.condition !== 'Não especificado';
   const deptShort = DEPARTMENT_LABELS[product.department]?.short ?? 'Feminino';
 
   const statusTextClass =
@@ -34,11 +41,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
   return (
     <article className="group flex flex-col bg-[#FCF9F4] rounded-xl border border-[#80613B]/30 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:border-[#B08A45] hover:shadow-[0_12px_30px_rgba(28,23,18,0.08)]">
-      {/* Image Frame — 100% natural, faithful product colors */}
+      {/* Image Frame — 3:4 portrait framing preserving entire piece */}
       <button
         type="button"
         onClick={() => onViewDetails(product)}
-        className="relative aspect-[4/3] w-full bg-[#EDE3D1] overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B08A45]"
+        className="relative aspect-[3/4] w-full bg-[#EDE3D1] overflow-hidden text-left cursor-pointer focus-visible:outline-2 focus-visible:outline-[#B08A45]"
         aria-label={`Ver detalhes de ${product.name}`}
       >
         <SafeImage
@@ -99,14 +106,18 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Condition, Brand & Availability */}
         <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#493729]/80 mb-4">
-          <span>{product.condition}</span>
-          {product.brand && (
+          {showCondition && (
             <>
+              <span>{product.condition}</span>
               <span aria-hidden="true">·</span>
-              <span>{product.brand}</span>
             </>
           )}
-          <span aria-hidden="true">·</span>
+          {product.brand && (
+            <>
+              <span>{product.brand}</span>
+              <span aria-hidden="true">·</span>
+            </>
+          )}
           <span className={`font-semibold ${statusTextClass}`}>{product.status}</span>
           {product.isDemo && (
             <>
@@ -119,14 +130,22 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Price + Actions pushed to bottom */}
         <div className="mt-auto pt-3.5 border-t border-[#80613B]/20 flex items-center justify-between gap-3">
           <div className="flex flex-col">
-            {isPromo && (
-              <span className="text-xs text-[#493729]/55 line-through tabular-nums">
-                {formatBRL(product.price)}
+            {hasPrice ? (
+              <>
+                {isPromo && (
+                  <span className="text-xs text-[#493729]/55 line-through tabular-nums">
+                    {formatBRL(product.price)}
+                  </span>
+                )}
+                <span className="text-lg font-bold text-[#1C1712] tabular-nums">
+                  {formatBRL(effectivePrice)}
+                </span>
+              </>
+            ) : (
+              <span className="text-xs sm:text-sm font-semibold text-[#80613B]">
+                Valor sob consulta
               </span>
             )}
-            <span className="text-lg font-bold text-[#1C1712] tabular-nums">
-              {formatBRL(effectivePrice)}
-            </span>
           </div>
 
           <div className="flex items-center gap-2 shrink-0">

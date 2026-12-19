@@ -1,7 +1,12 @@
 import { ArrowRight, Tag } from 'lucide-react';
 import React from 'react';
 import type { Product } from '../types';
-import { formatBRL, getEffectivePrice, hasPromoPrice } from '../utils/format';
+import {
+  formatBRL,
+  getEffectivePrice,
+  hasDefinedPrice,
+  hasPromoPrice,
+} from '../utils/format';
 import { OrnamentalDivider } from './OrnamentalDivider';
 import { SafeImage } from './SafeImage';
 
@@ -61,6 +66,7 @@ export const OffersSection: React.FC<OffersSectionProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {offerProducts.map((item) => {
               const effectivePrice = getEffectivePrice(item);
+              const hasPrice = hasDefinedPrice(item);
               const promo = hasPromoPrice(item);
               return (
                 <article
@@ -70,7 +76,7 @@ export const OffersSection: React.FC<OffersSectionProps> = ({
                   <button
                     type="button"
                     onClick={() => onViewDetails(item)}
-                    className="aspect-[4/3] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
+                    className="aspect-[3/4] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
                   >
                     <SafeImage
                       src={item.images[0]}
@@ -94,14 +100,22 @@ export const OffersSection: React.FC<OffersSectionProps> = ({
                     </h3>
                     <div className="mt-auto pt-3 border-t border-[#80613B]/20 flex items-center justify-between gap-3">
                       <div>
-                        {promo && (
-                          <span className="block text-xs text-[#493729]/55 line-through tabular-nums">
-                            {formatBRL(item.price)}
+                        {hasPrice ? (
+                          <>
+                            {promo && (
+                              <span className="block text-xs text-[#493729]/55 line-through tabular-nums">
+                                {formatBRL(item.price)}
+                              </span>
+                            )}
+                            <span className="text-lg font-bold text-[#80613B] tabular-nums">
+                              {formatBRL(effectivePrice)}
+                            </span>
+                          </>
+                        ) : (
+                          <span className="text-sm font-semibold text-[#80613B]">
+                            Valor sob consulta
                           </span>
                         )}
-                        <span className="text-lg font-bold text-[#80613B] tabular-nums">
-                          {formatBRL(effectivePrice)}
-                        </span>
                       </div>
                       <button
                         type="button"

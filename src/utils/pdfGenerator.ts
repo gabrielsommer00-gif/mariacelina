@@ -264,9 +264,10 @@ export async function generatePurchaseRequestPdf(
     doc.setFontSize(7.8);
     doc.setTextColor(...COLORS.muted);
     const unitLabel = item.price > 0 ? formatBRL(item.price) : 'A consultar';
+    const sizeLabel = item.size?.trim() ? `  |  Tam.: ${item.size.trim()}` : '';
     const demoLabel = item.isDemo ? ' · PEÇA EXEMPLO' : '';
     doc.text(
-      `Código: ${item.productId}  |  Tam.: ${item.size}  |  Qtd.: ${item.quantity} x ${unitLabel}${demoLabel}`,
+      `Código: ${item.productId}${sizeLabel}  |  Qtd.: ${item.quantity} x ${unitLabel}${demoLabel}`,
       textX,
       y + 11.5
     );

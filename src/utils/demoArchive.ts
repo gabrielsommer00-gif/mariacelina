@@ -224,4 +224,19 @@ export const INITIAL_DEMO_SHOWCASE_IMAGES: DemoShowcaseImage[] = [
     active: true,
     createdAt: '2026-12-14T14:21:52.000Z',
   },
+  {
+    id: 'DEMO-IMG-15',
+    contentType: DEMO_CONTENT_CLASSIFICATION,
+    imageUrl: '/images/galeria/calcados-exposicao-loja.jpg',
+    department: 'feminino',
+    categoryId: 'fem-sapatos',
+    categoryName: 'Sapatos',
+    title: 'Seleção de calçados casuais e sociais na loja',
+    visualNotes:
+      'Exposição de calçados variados no ambiente da boutique, reunindo tênis Converse, sapatilhas Pixolé, mocassins e scarpins.',
+    placements: ['category_showcase', 'department_showcase'],
+    needsConfirmation: false,
+    active: true,
+    createdAt: '2026-12-18T14:30:00.000Z',
+  },
 ];

@@ -8,6 +8,7 @@ import { CinematicIntro } from './components/CinematicIntro';
 import { ContactModal } from './components/ContactModal';
 import { DepartmentPage } from './components/DepartmentPage';
 import { Footer } from './components/Footer';
+import { GallerySection } from './components/GallerySection';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { MobileBottomNav } from './components/MobileBottomNav';
@@ -23,6 +24,7 @@ import type {
   Product,
   StoreSettings,
 } from './types';
+import { INITIAL_CATALOG_PRODUCTS } from './utils/catalogSeed';
 import { INITIAL_DEMO_SHOWCASE_IMAGES } from './utils/demoArchive';
 import { DEFAULT_ALL_CATEGORIES } from './utils/departments';
 
@@ -109,7 +111,7 @@ export default function App() {
   const [route, setRoute] = useState<AppRoute>(() =>
     parseRouteFromPath(window.location.pathname, window.location.search)
   );
-  const [products, setProducts] = useState<Product[]>([]);
+  const [products, setProducts] = useState<Product[]>(INITIAL_CATALOG_PRODUCTS);
   const [categories, setCategories] = useState<Category[]>(DEFAULT_ALL_CATEGORIES);
   const [demoImages, setDemoImages] = useState<DemoShowcaseImage[]>(INITIAL_DEMO_SHOWCASE_IMAGES);
   const [settings, setSettings] = useState<StoreSettings>(FALLBACK_SETTINGS);
@@ -470,6 +472,11 @@ export default function App() {
             products={products}
             demoImages={demoImages}
             onSelectDepartment={navigateToDepartment}
+          />
+
+          <GallerySection
+            demoImages={demoImages}
+            onSelectDepartment={(dept, slug) => navigateToDepartment(dept, slug)}
           />
 
           <OffersSection

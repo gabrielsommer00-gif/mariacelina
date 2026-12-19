@@ -46,6 +46,7 @@ export const ALL_PRODUCT_CONDITIONS: ProductCondition[] = [
   'Seminovo impecável',
   'Ótimo estado',
   'Vintage selecionado',
+  'Não especificado',
 ];
 
 export function slugifyText(input: string): string {

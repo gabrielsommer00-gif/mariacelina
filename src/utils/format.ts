@@ -51,6 +51,21 @@ export function hasPromoPrice(product: Product): boolean {
   );
 }
 
+export function hasDefinedPrice(product: Pick<Product, 'price' | 'promoPrice'>): boolean {
+  return (
+    (typeof product.price === 'number' && Number.isFinite(product.price) && product.price > 0) ||
+    (typeof product.promoPrice === 'number' &&
+      Number.isFinite(product.promoPrice) &&
+      product.promoPrice > 0)
+  );
+}
+
+export function formatPriceOrConsult(value: number): string {
+  return typeof value === 'number' && Number.isFinite(value) && value > 0
+    ? formatBRL(value)
+    : 'Valor sob consulta';
+}
+
 export function buildGoogleMapsUrl(settings: StoreSettings): string {
   const query = `${settings.address}, ${settings.neighborhood}, ${settings.cityState}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;

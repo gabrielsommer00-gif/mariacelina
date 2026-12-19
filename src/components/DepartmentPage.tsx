@@ -2,7 +2,12 @@ import { ArrowRight, ArrowUpRight, Camera, Image as ImageIcon, Search, Sparkles,
 import React, { useMemo, useState } from 'react';
 import type { Category, DemoShowcaseImage, Department, Product } from '../types';
 import { DEPARTMENT_LABELS, groupCategoriesByDepartment } from '../utils/departments';
-import { formatBRL, getEffectivePrice, hasPromoPrice } from '../utils/format';
+import {
+  formatBRL,
+  getEffectivePrice,
+  hasDefinedPrice,
+  hasPromoPrice,
+} from '../utils/format';
 import { CatalogSection } from './CatalogSection';
 import { OrnamentalDivider } from './OrnamentalDivider';
 import { ProductCard } from './ProductCard';
@@ -359,7 +364,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
                     <button
                       type="button"
                       onClick={() => cat && handleShortcutCategory(cat.slug)}
-                      className="aspect-[4/3] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
+                      className="aspect-[3/4] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
                     >
                       <SafeImage
                         src={photo.imageUrl}
@@ -473,6 +478,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {featuredOffers.map((item) => {
                 const effectivePrice = getEffectivePrice(item);
+                const hasPrice = hasDefinedPrice(item);
                 const promo = hasPromoPrice(item);
                 return (
                   <article
@@ -482,7 +488,7 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
                     <button
                       type="button"
                       onClick={() => onViewDetails(item)}
-                      className="aspect-[4/3] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
+                      className="aspect-[3/4] w-full bg-[#EDE3D1] overflow-hidden cursor-pointer"
                     >
                       <SafeImage
                         src={item.images[0]}
@@ -506,14 +512,22 @@ export const DepartmentPage: React.FC<DepartmentPageProps> = ({
                       </h3>
                       <div className="mt-auto pt-3 border-t border-[#80613B]/20 flex items-center justify-between gap-3">
                         <div>
-                          {promo && (
-                            <span className="block text-xs text-[#493729]/55 line-through tabular-nums">
-                              {formatBRL(item.price)}
+                          {hasPrice ? (
+                            <>
+                              {promo && (
+                                <span className="block text-xs text-[#493729]/55 line-through tabular-nums">
+                                  {formatBRL(item.price)}
+                                </span>
+                              )}
+                              <span className="text-lg font-bold text-[#80613B] tabular-nums">
+                                {formatBRL(effectivePrice)}
+                              </span>
+                            </>
+                          ) : (
+                            <span className="text-sm font-semibold text-[#80613B]">
+                              Valor sob consulta
                             </span>
                           )}
-                          <span className="text-lg font-bold text-[#80613B] tabular-nums">
-                            {formatBRL(effectivePrice)}
-                          </span>
                         </div>
                         <button
                           type="button"

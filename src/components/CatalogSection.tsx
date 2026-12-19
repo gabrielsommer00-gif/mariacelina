@@ -5,7 +5,7 @@ import {
   DEPARTMENT_LABELS,
   groupCategoriesByDepartment,
 } from '../utils/departments';
-import { getEffectivePrice, hasPromoPrice } from '../utils/format';
+import { getEffectivePrice, hasDefinedPrice, hasPromoPrice } from '../utils/format';
 import { OrnamentalDivider } from './OrnamentalDivider';
 import { ProductCard } from './ProductCard';
 
@@ -124,7 +124,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
   const availableConditions = useMemo(() => {
     const set = new Set<string>();
     for (const p of scopedProducts) {
-      if (p.condition) set.add(p.condition);
+      if (p.condition && p.condition !== 'Não especificado') set.add(p.condition);
     }
     return Array.from(set);
   }, [scopedProducts]);
@@ -160,6 +160,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
         return false;
       }
       if (priceRange !== 'all') {
+        if (!hasDefinedPrice(p)) return false;
         const eff = getEffectivePrice(p);
         if (priceRange === 'up-50' && eff > 50) return false;
         if (priceRange === '50-100' && (eff < 50 || eff > 100)) return false;
@@ -176,10 +177,26 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     });
 
     if (sortBy === 'price-asc') {
-      return [...list].sort((a, b) => getEffectivePrice(a) - getEffectivePrice(b));
+      return [...list].sort((a, b) => {
+        const aHas = hasDefinedPrice(a);
+        const bHas = hasDefinedPrice(b);
+        if (aHas !== bHas) return aHas ? -1 : 1;
+        if (!aHas && !bHas) {
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        }
+        return getEffectivePrice(a) - getEffectivePrice(b);
+      });
     }
     if (sortBy === 'price-desc') {
-      return [...list].sort((a, b) => getEffectivePrice(b) - getEffectivePrice(a));
+      return [...list].sort((a, b) => {
+        const aHas = hasDefinedPrice(a);
+        const bHas = hasDefinedPrice(b);
+        if (aHas !== bHas) return aHas ? -1 : 1;
+        if (!aHas && !bHas) {
+          return new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime();
+        }
+        return getEffectivePrice(b) - getEffectivePrice(a);
+      });
     }
     return [...list].sort(
       (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime()
@@ -224,7 +241,7 @@ export const CatalogSection: React.FC<CatalogSectionProps> = ({
     onToggleOnlyOffers(false);
   };
 
-  const displayedProducts = isFullCatalogView ? filteredProducts : filteredProducts.slice(0, 6);
+  const displayedProducts = isFullCatalogView ? filteredProducts : filteredProducts.slice(0, 9);
   const deptInfo = department ? DEPARTMENT_LABELS[department] : null;
   const shouldShowDeptBadge = showDepartmentOnCards ?? !department;
 

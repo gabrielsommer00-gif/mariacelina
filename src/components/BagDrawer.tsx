@@ -21,6 +21,7 @@ import {
   FIXED_OWNER_WHATSAPP_DIGITS,
   formatBRL,
   getEffectivePrice,
+  hasDefinedPrice,
 } from '../utils/format';
 import { GeneratedPdfResult, generatePurchaseRequestPdf } from '../utils/pdfGenerator';
 import { SafeImage } from './SafeImage';
@@ -377,7 +378,8 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                             </div>
 
                             <p className="text-xs text-[#493729]/75 mt-0.5 font-mono">
-                              {product.id} · Tam. {product.size}
+                              {product.id}
+                              {product.size ? ` · Tam. ${product.size}` : ''}
                               {product.isDemo ? ' · EXEMPLO' : ''}
                             </p>
 
@@ -408,7 +410,9 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
 
                               <div className="text-right">
                                 <span className="text-sm font-bold text-[#1C1712] tabular-nums block">
-                                  {formatBRL(price * quantity)}
+                                  {hasDefinedPrice(product)
+                                    ? formatBRL(price * quantity)
+                                    : 'Sob consulta'}
                                 </span>
                                 {!isAvailable && (
                                   <span className="text-[11px] font-semibold text-[#80613B]">
@@ -428,8 +432,8 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                       <span className="text-[#493729]">
                         Total estimado ({totalUnits} {totalUnits === 1 ? 'peça' : 'peças'})
                       </span>
-                      <span className="text-xl font-bold text-[#1C1712] tabular-nums">
-                        {formatBRL(subtotal)}
+                      <span className="text-base sm:text-xl font-bold text-[#1C1712] tabular-nums">
+                        {subtotal > 0 ? formatBRL(subtotal) : 'A confirmar no atendimento'}
                       </span>
                     </div>
                     <p className="text-xs text-[#493729]/85 leading-relaxed">
@@ -525,7 +529,11 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                       <div className="min-w-0">
                         <p className="font-medium text-[#1C1712] truncate">{product.name}</p>
                         <p className="text-[#493729]/70 font-mono">
-                          {product.id} · Tam. {product.size} · {formatBRL(getEffectivePrice(product))}
+                          {product.id}
+                          {product.size ? ` · Tam. ${product.size}` : ''} ·{' '}
+                          {hasDefinedPrice(product)
+                            ? formatBRL(getEffectivePrice(product))
+                            : 'Sob consulta'}
                         </p>
                       </div>
                       <div className="inline-flex items-center gap-1.5 shrink-0">
@@ -640,8 +648,8 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#80613B]">
                     Itens da solicitação ({totalUnits})
                   </p>
-                  <span className="text-base font-bold text-[#1C1712] tabular-nums">
-                    {formatBRL(subtotal)}
+                  <span className="text-sm sm:text-base font-bold text-[#1C1712] tabular-nums">
+                    {subtotal > 0 ? formatBRL(subtotal) : 'A confirmar no atendimento'}
                   </span>
                 </div>
                 <ul className="space-y-2.5">
@@ -660,11 +668,14 @@ export const BagDrawer: React.FC<BagDrawerProps> = ({
                       <div className="flex-1 min-w-0">
                         <p className="font-semibold text-[#1C1712] truncate">{product.name}</p>
                         <p className="text-[#493729]/75 font-mono">
-                          {product.id} · Tam. {product.size} · Qtd. {quantity}
+                          {product.id}
+                          {product.size ? ` · Tam. ${product.size}` : ''} · Qtd. {quantity}
                         </p>
                       </div>
                       <span className="font-bold text-[#1C1712] tabular-nums shrink-0">
-                        {formatBRL(getEffectivePrice(product) * quantity)}
+                        {hasDefinedPrice(product)
+                          ? formatBRL(getEffectivePrice(product) * quantity)
+                          : 'Sob consulta'}
                       </span>
                     </li>
                   ))}

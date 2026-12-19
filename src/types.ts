@@ -16,7 +16,8 @@ export type ProductCondition =
   | 'Usado com sinais de uso'
   | 'Seminovo impecável'
   | 'Ótimo estado'
-  | 'Vintage selecionado';
+  | 'Vintage selecionado'
+  | 'Não especificado';
 
 export interface Product {
   id: string;
